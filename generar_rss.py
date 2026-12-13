@@ -2,14 +2,12 @@
 """
 Genera/actualiza el feed RSS del podcast a partir de episodios.json.
 
-Uso (lo llama el workflow después de subir el MP3 al Release):
-    python3 generar_rss.py --titulo "Economía y Mercado — 6 de julio de 2026" \
+Uso (lo llama publicar_episodio.sh después de subir el MP3 al Release):
+    python3 generar_rss.py --titulo "Economía y Mercado — 2026-07-06" \
                            --url "https://github.com/USUARIO/REPO/releases/download/eym-2026-07-06/episodio.mp3" \
-                           --bytes 4800000 \
-                           --descripcion "Resumen de las columnas de la semana."
+                           --bytes 4800000
 
-Mantiene el estado en episodios.json y escribe docs/feed.xml
-(servido por GitHub Pages, o vía raw.githubusercontent.com).
+Mantiene el estado en episodios.json y escribe docs/feed.xml (servido por GitHub Pages).
 """
 
 import argparse
@@ -21,7 +19,7 @@ from xml.sax.saxutils import escape
 
 # ─── Datos del programa (editá a gusto) ──────────────────────────────────────
 PODCAST = {
-    "titulo": "Economía y Mercado — Resumen semanal",
+    "titulo": "Economía y Mercado — Resumen de columnas",
     "descripcion": "Resumen automatizado de las columnas del suplemento "
                    "Economía y Mercado del diario El País (Uruguay). "
                    "Uso personal.",
@@ -91,7 +89,7 @@ def main():
     parser.add_argument("--titulo", required=True)
     parser.add_argument("--url", required=True, help="URL pública del MP3 (asset del Release)")
     parser.add_argument("--bytes", type=int, required=True, help="Tamaño del MP3 en bytes")
-    parser.add_argument("--descripcion", default="Resumen semanal de Economía y Mercado.")
+    parser.add_argument("--descripcion", default="Resumen de las columnas de Economía y Mercado.")
     args = parser.parse_args()
 
     episodios = cargar_estado()

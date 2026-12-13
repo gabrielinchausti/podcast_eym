@@ -86,7 +86,8 @@ https://gabrielinchausti.github.io/podcast_eym/feed.xml
 
 ## Archivos
 - `podcast_eym.py` — scraping + guion + audio. `--solo-guion` genera solo el guion
-  (sin audio, más barato para probar). `--rtf` es modo legado.
+  (sin audio, más barato para probar). El modo viejo `--rtf` (links desde un mail
+  guardado) se borró el 13/12/2026; no hacía falta desde que se scrapea la sección.
 - `generar_rss.py` — mantiene `episodios.json` y regenera `docs/feed.xml`. Retención
   por fecha (30 días, `PODCAST["dias_retencion"]`), no por cantidad fija — imprime
   `VENCIDO:<tag>` por cada episodio que sale de la ventana, para que el script

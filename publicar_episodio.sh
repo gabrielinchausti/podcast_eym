@@ -1,6 +1,7 @@
 #!/bin/zsh
 # Pipeline completo: genera el episodio y lo publica en GitHub.
-# Pensado para correr sin supervisión desde launchd (ver eym.launchd.plist).
+# Lo dispara launchd lunes y jueves 10:00
+# (~/Library/LaunchAgents/com.gabrielinchausti.podcast-eym.plist).
 set -euo pipefail
 
 PROJECT_DIR="/Users/gabrielinchausti/Dropbox/Github/podcast_eym"

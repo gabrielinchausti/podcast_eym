@@ -2,25 +2,19 @@
 """
 Podcast "Economía y Mercado" (El País, Uruguay)
 ================================================
-Pipeline completo, ahora directo desde el sitio (sin depender del mail):
   1. Entra a la sección Economía y Mercado de elpais.com.uy y junta los links
-     de las notas recientes (por defecto, las de los últimos 7 días).
-     Si hay un cookies.txt con tu sesión de suscriptor, accede al texto completo.
-  2. Scrapea cada artículo: título, autor, fecha y cuerpo.
-  3. Genera un guion de podcast de ~5 minutos con la API de OpenAI (chat).
-  4. Convierte el guion a MP3 con el TTS de OpenAI (gpt-4o-mini-tts),
-     partiendo el texto en trozos y concatenando el audio.
+     de las notas recientes. Con un cookies.txt de suscriptor accede al texto completo.
+  2. Scrapea cada artículo (título, autor, fecha y cuerpo, del bloque JSON-LD).
+  3. Genera el guion con la API de OpenAI (chat).
+  4. Convierte el guion a MP3 con el TTS de OpenAI, partiendo el texto en
+     trozos y concatenando el audio.
 
-Uso típico (los lunes):
-    export OPENAI_API_KEY="sk-..."
-    python3 podcast_eym.py --cookies cookies.txt
-
-Otras opciones:
-    python3 podcast_eym.py --dias 3 --voz onyx
-    python3 podcast_eym.py --rtf "UY-E&M.rtf"      # modo viejo, desde el mail
+En producción lo corre publicar_episodio.sh (lunes y jueves). A mano:
+    python3 podcast_eym.py --dias 4 --cookies cookies.txt --solo-guion   # barato, sin audio
+    python3 podcast_eym.py --dias 4 --cookies cookies.txt --voz onyx
 
 Requisitos:
-    pip install openai beautifulsoup4 curl_cffi
+    pip install -r requirements.txt
 """
 
 import argparse
@@ -55,7 +49,7 @@ MESES_ES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
 
 
 def fecha_larga_es(d: date) -> str:
-    """Fecha en español, sin depender del locale del sistema (distinto en GitHub Actions)."""
+    """Fecha en español, sin depender del locale del sistema."""
     return f"{DIAS_ES[d.weekday()]} {d.day} de {MESES_ES[d.month - 1]} de {d.year}"
 
 INSTRUCCIONES_VOZ = (
@@ -124,21 +118,6 @@ def extraer_links_seccion(sesion: requests.Session, url_seccion: str) -> list[st
             vistos.add(url)
             limpios.append(url)
     return limpios[:MAX_NOTAS * 2]  # margen: después se filtra por fecha
-
-# ─── 1b. Links desde el mail RTF (modo compatibilidad) ────────────────────────
-
-def extraer_links_rtf(rtf_path: str) -> list[str]:
-    contenido = Path(rtf_path).read_text(encoding="utf-8", errors="ignore")
-    links = re.findall(r'HYPERLINK "(https://www\.elpais\.com\.uy[^"]+)"', contenido)
-    if not links:
-        links = re.findall(r'https://www\.elpais\.com\.uy[^\s"\\}]+', contenido)
-    limpios, vistos = [], set()
-    for url in links:
-        url = url.rstrip("\\").rstrip(".")
-        if url not in vistos:
-            vistos.add(url)
-            limpios.append(url)
-    return limpios
 
 # ─── 2. Scrapear artículos ────────────────────────────────────────────────────
 
@@ -231,7 +210,8 @@ def generar_guion(client: OpenAI, articulos: list[dict]) -> str:
     )
 
     prompt_sistema = (
-        "Sos el guionista y conductor de un micro-podcast semanal en español rioplatense "
+        "Sos el guionista y conductor de un micro-podcast que sale dos veces por semana "
+        "(lunes y jueves) en español rioplatense "
         "(Uruguay) que resume el suplemento 'Economía y Mercado' del diario El País. "
         "Tu oyente es una persona informada que escucha mientras maneja."
     )
@@ -316,7 +296,6 @@ def generar_audio(client: OpenAI, guion: str, salida_mp3: str, voz: str) -> None
 
 def main():
     parser = argparse.ArgumentParser(description="Genera el podcast de Economía y Mercado")
-    parser.add_argument("--rtf", default=None, help="Modo viejo: mail del newsletter guardado como .rtf")
     parser.add_argument("--seccion", default=URL_SECCION, help="URL de la sección a scrapear")
     parser.add_argument("--dias", type=int, default=None,
                         help="Ampliar la ventana a los últimos N días. "
@@ -334,12 +313,8 @@ def main():
     sesion = crear_sesion(args.cookies)
 
     # 1. Conseguir los links
-    if args.rtf:
-        print(f"🔗 Extrayendo links del mail {args.rtf}...")
-        links = extraer_links_rtf(args.rtf)
-    else:
-        print(f"🌐 Buscando notas en {args.seccion} ...")
-        links = extraer_links_seccion(sesion, args.seccion)
+    print(f"🌐 Buscando notas en {args.seccion} ...")
+    links = extraer_links_seccion(sesion, args.seccion)
 
     if not links:
         sys.exit(
@@ -362,7 +337,7 @@ def main():
     articulos, descartadas = [], 0
     for url in links:
         art = leer_articulo(sesion, url)
-        if args.rtf is None and art["fecha"] is not None:
+        if art["fecha"] is not None:
             if limite is not None:
                 es_reciente = art["fecha"] >= limite
             else:
