@@ -77,7 +77,12 @@ https://gabrielinchausti.github.io/podcast_eym/feed.xml
    falla — El País tiene bloqueos 403 transitorios frecuentes (fallaron 3 de los
    primeros 5 lunes en producción) que se destraban solos pasado un rato, sin ser
    vencimiento de cookies. Si los 3 intentos fallan, recién ahí manda la
-   notificación de fallo.
+   notificación de fallo. Excepción: si no hay notas nuevas en la ventana,
+   `podcast_eym.py` sale con código 3 (`SIN_NOTAS_NUEVAS`) y el script no reintenta
+   ni publica; manda una notificación tranquila y termina OK. Pasa de verdad: la
+   semana del 07/12/2026 El País publicó las 9 columnas juntas el lunes de
+   madrugada y el jueves 10/12 no había nada nuevo (antes de este cambio eso se
+   reintentaba 40 min y terminaba avisando una falla falsa).
 
 ## Archivos
 - `podcast_eym.py` — scraping + guion + audio. `--solo-guion` genera solo el guion

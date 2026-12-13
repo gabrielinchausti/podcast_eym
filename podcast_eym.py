@@ -45,6 +45,7 @@ MODELO_GUION = "gpt-6.2-sol"        # modelo que escribe el guion (gpt-4o-mini e
 MODELO_TTS   = "gpt-4o-mini-tts"    # modelo de texto a voz
 VOZ_DEFAULT  = "ash"                # alternativas: onyx, alloy, echo, nova, etc.
 MAX_CHARS_TTS = 3000                # margen seguro bajo el límite por pedido
+SIN_NOTAS_NUEVAS = 3                # código de salida que publicar_episodio.sh no trata como falla
 MAX_NOTAS     = 15                  # tope de notas a considerar por corrida
 TZ_UY = ZoneInfo("America/Montevideo")  # para decidir qué es "hoy"
 
@@ -379,8 +380,9 @@ def main():
     if descartadas:
         print(f"   ({descartadas} nota(s) descartada(s) por fecha)")
     if not articulos:
-        sys.exit(f"❌ Se encontraron {len(links)} links pero ninguna nota {criterio}.\n"
-                 "   Si estás probando un día que no es lunes, usá --dias 7.")
+        print(f"ℹ️  Se encontraron {len(links)} links pero ninguna nota {criterio}.\n"
+              "   Si querés cubrir más días a mano, pasá un --dias más grande.")
+        sys.exit(SIN_NOTAS_NUEVAS)
 
     # 3. Guion
     print("✍️  Generando guion con GPT...")

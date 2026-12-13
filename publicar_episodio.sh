@@ -11,7 +11,10 @@ LOG_FILE="$LOG_DIR/publicar.log"
 mkdir -p "$LOG_DIR"
 exec >> "$LOG_FILE" 2>&1
 
-trap 'osascript -e "display notification \"Revisá logs/publicar.log\" with title \"Podcast EyM: falló la publicación\""' ERR
+notificar_fallo() {
+    osascript -e 'display notification "Revisá logs/publicar.log" with title "Podcast EyM: falló la publicación"'
+}
+trap notificar_fallo ERR
 
 echo "===== $(date '+%Y-%m-%d %H:%M:%S') Arrancando publicación ====="
 
@@ -35,18 +38,33 @@ else
 fi
 
 echo "Paso 1/6: generando episodio (scraping + guion + audio, --dias $DIAS)..."
-if ! "$PYTHON" podcast_eym.py --dias "$DIAS" --cookies cookies.txt --salida "$MP3"; then
-    echo "  Intento 1 falló (probable bloqueo transitorio de El País). Espero 10 min y reintento..."
-    sleep 600
-    if ! "$PYTHON" podcast_eym.py --dias "$DIAS" --cookies cookies.txt --salida "$MP3"; then
-        echo "  Intento 2 falló. Espero 30 min y reintento (último intento)..."
-        sleep 1800
-        "$PYTHON" podcast_eym.py --dias "$DIAS" --cookies cookies.txt --salida "$MP3"
+# Código 3 = no hay notas nuevas en la ventana (ver SIN_NOTAS_NUEVAS en podcast_eym.py):
+# no es una falla, así que no se reintenta ni se avisa como error.
+# Cualquier otro código distinto de 0 se trata como bloqueo transitorio y se reintenta.
+for espera in 600 1800 0; do
+    codigo=0
+    "$PYTHON" podcast_eym.py --dias "$DIAS" --cookies cookies.txt --salida "$MP3" || codigo=$?
+    if [ "$codigo" -eq 0 ]; then
+        break
     fi
-fi
+    if [ "$codigo" -eq 3 ]; then
+        echo "  No hubo notas nuevas en los últimos $DIAS días. No se publica episodio."
+        osascript -e 'display notification "No hubo notas nuevas, hoy no hay episodio." with title "Podcast EyM"'
+        echo "===== $(date '+%Y-%m-%d %H:%M:%S') Sin episodio (sin notas nuevas) ====="
+        exit 0
+    fi
+    if [ "$espera" -eq 0 ]; then
+        echo "  Último intento falló (código $codigo). Me rindo."
+        notificar_fallo
+        exit 1
+    fi
+    echo "  Intento falló (código $codigo, probable bloqueo transitorio de El País). Espero $((espera / 60)) min y reintento..."
+    sleep "$espera"
+done
 
 if [ ! -f "$MP3" ] || [ ! -f "$GUION" ]; then
     echo "ERROR: no se generaron los archivos esperados ($MP3 / $GUION)."
+    notificar_fallo
     exit 1
 fi
 
