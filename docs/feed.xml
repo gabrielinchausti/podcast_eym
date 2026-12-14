@@ -1,19 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
-    <title>Economía y Mercado — Resumen semanal</title>
+    <title>Economía y Mercado — Resumen de columnas</title>
     <description>Resumen automatizado de las columnas del suplemento Economía y Mercado del diario El País (Uruguay). Uso personal.</description>
     <language>es-uy</language>
     <link>https://github.com</link>
-    <lastBuildDate>Mon, 07 Dec 2026 13:02:35 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 13:01:51 +0000</lastBuildDate>
     <itunes:author>Automatización personal</itunes:author>
     <itunes:image href="https://gabrielinchausti.github.io/podcast_eym/cover.png"/>
     <image>
       <url>https://gabrielinchausti.github.io/podcast_eym/cover.png</url>
-      <title>Economía y Mercado — Resumen semanal</title>
+      <title>Economía y Mercado — Resumen de columnas</title>
       <link>https://github.com</link>
     </image>
     <itunes:explicit>false</itunes:explicit>
+    <item>
+      <title>Economía y Mercado — 2026-12-14</title>
+      <description>Resumen de las columnas de Economía y Mercado.</description>
+      <enclosure url="https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-12-14/episodio-eym-2026-12-14.mp3" length="6239616" type="audio/mpeg"/>
+      <guid isPermaLink="false">https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-12-14/episodio-eym-2026-12-14.mp3</guid>
+      <pubDate>Mon, 14 Dec 2026 13:01:51 +0000</pubDate>
+    </item>
     <item>
       <title>Economía y Mercado — 2026-12-07</title>
       <description>Resumen semanal de Economía y Mercado.</description>
@@ -69,20 +76,6 @@
       <enclosure url="https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-11-16/episodio-eym-2026-11-16.mp3" length="4993920" type="audio/mpeg"/>
       <guid isPermaLink="false">https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-11-16/episodio-eym-2026-11-16.mp3</guid>
       <pubDate>Mon, 16 Nov 2026 13:01:21 +0000</pubDate>
-    </item>
-    <item>
-      <title>Economía y Mercado — 2026-11-12</title>
-      <description>Resumen semanal de Economía y Mercado.</description>
-      <enclosure url="https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-11-12/episodio-eym-2026-11-12.mp3" length="4232448" type="audio/mpeg"/>
-      <guid isPermaLink="false">https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-11-12/episodio-eym-2026-11-12.mp3</guid>
-      <pubDate>Thu, 12 Nov 2026 13:01:24 +0000</pubDate>
-    </item>
-    <item>
-      <title>Economía y Mercado — 2026-11-09</title>
-      <description>Resumen semanal de Economía y Mercado.</description>
-      <enclosure url="https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-11-09/episodio-eym-2026-11-09.mp3" length="6552960" type="audio/mpeg"/>
-      <guid isPermaLink="false">https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-11-09/episodio-eym-2026-11-09.mp3</guid>
-      <pubDate>Mon, 09 Nov 2026 13:02:23 +0000</pubDate>
     </item>
   </channel>
 </rss>
