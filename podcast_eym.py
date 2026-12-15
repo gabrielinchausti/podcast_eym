@@ -40,6 +40,7 @@ MODELO_TTS   = "gpt-4o-mini-tts"    # modelo de texto a voz
 VOZ_DEFAULT  = "ash"                # alternativas: onyx, alloy, echo, nova, etc.
 MAX_CHARS_TTS = 3000                # margen seguro bajo el límite por pedido
 SIN_NOTAS_NUEVAS = 3                # código de salida que publicar_episodio.sh no trata como falla
+MAX_CHARS_NOTA = 30000              # red de seguridad; las columnas largas rondan 9.000-14.000
 MAX_NOTAS     = 15                  # tope de notas a considerar por corrida
 TZ_UY = ZoneInfo("America/Montevideo")  # para decidir qué es "hoy"
 
@@ -205,7 +206,7 @@ def generar_guion(client: OpenAI, articulos: list[dict]) -> str:
     hoy = fecha_larga_es(date.today())
 
     notas = "\n\n".join(
-        f"=== NOTA {i} ===\nTítulo: {a['titulo']}\nAutor: {a['autor']}\nTexto:\n{a['cuerpo'][:8000]}"
+        f"=== NOTA {i} ===\nTítulo: {a['titulo']}\nAutor: {a['autor']}\nTexto:\n{a['cuerpo'][:MAX_CHARS_NOTA]}"
         for i, a in enumerate(articulos, 1)
     )
 

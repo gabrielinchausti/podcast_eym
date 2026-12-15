@@ -56,7 +56,12 @@ https://gabrielinchausti.github.io/podcast_eym/feed.xml
    destaca que..."). Nota: `gpt-6.2-sol` no acepta `temperature` custom (solo el
    default), por eso no se pasa ese parámetro. Duración variable: piso de ~70-80
    palabras por nota (mínimo ~30s hablados), techo total de 1800 palabras;
-   instrucción explícita de no omitir ninguna nota recibida.
+   instrucción explícita de no omitir ninguna nota recibida. Cada nota se le pasa
+   al modelo hasta `MAX_CHARS_NOTA` (30.000) caracteres. Hasta el 15/12/2026 el tope
+   era 8000 y cortaba las columnas largas (muchas tienen 9.000-14.000): el guion
+   decía "la columna queda cortada" aunque El País entregaba el texto completo.
+   Si vuelve a aparecer ese aviso, revisar primero este tope y el largo real del
+   `articleBody`.
 3. **Audio**: TTS de OpenAI (`gpt-4o-mini-tts`, voz "ash"). El guion se parte en
    trozos de ≤3000 caracteres cortando en fin de oración; los MP3 se concatenan.
 4. **Distribución — 100% LOCAL, no GitHub Actions** (`publicar_episodio.sh` +
