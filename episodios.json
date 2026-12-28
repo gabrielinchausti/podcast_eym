@@ -1,5 +1,12 @@
 [
   {
+    "titulo": "Economía y Mercado — 2026-12-28",
+    "descripcion": "Resumen de las columnas de Economía y Mercado.",
+    "url": "https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-12-28/episodio-eym-2026-12-28.mp3",
+    "bytes": 5724288,
+    "pubdate": "Mon, 28 Dec 2026 13:01:34 +0000"
+  },
+  {
     "titulo": "Economía y Mercado — 2026-12-24",
     "descripcion": "Resumen de las columnas de Economía y Mercado.",
     "url": "https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-12-24/episodio-eym-2026-12-24.mp3",
@@ -47,19 +54,5 @@
     "url": "https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-11-30/episodio-eym-2026-11-30.mp3",
     "bytes": 7041408,
     "pubdate": "Mon, 30 Nov 2026 13:02:01 +0000"
-  },
-  {
-    "titulo": "Economía y Mercado — 2026-11-27",
-    "descripcion": "Resumen semanal de Economía y Mercado.",
-    "url": "https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-11-27/episodio-eym-2026-11-27.mp3",
-    "bytes": 6204288,
-    "pubdate": "Fri, 27 Nov 2026 19:46:41 +0000"
-  },
-  {
-    "titulo": "Economía y Mercado — 2026-11-26",
-    "descripcion": "Resumen semanal de Economía y Mercado.",
-    "url": "https://github.com/gabrielinchausti/podcast_eym/releases/download/eym-2026-11-26/episodio-eym-2026-11-26.mp3",
-    "bytes": 4417152,
-    "pubdate": "Thu, 26 Nov 2026 15:33:32 +0000"
   }
 ]
